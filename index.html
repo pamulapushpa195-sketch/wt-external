@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourism Booking Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>Tourism Booking Tracker</h1>
+      <p class="subtitle">Track travel reservations, filter destinations, and manage bookings</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" aria-label="Booking summary">
+      <div class="stat-card">
+        <span class="stat-label">Total Bookings</span>
+        <strong id="statTotalBookings" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Travelers</span>
+        <strong id="statTotalGuests" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Confirmed Trips</span>
+        <strong id="statConfirmed" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Revenue</span>
+        <strong id="statRevenue" class="stat-value">$0.00</strong>
+      </div>
+    </section>
+
+    <div id="alertBanner" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <div class="workspace">
+      <section class="card form-panel">
+        <h2>Add New Booking</h2>
+        <form id="bookingForm" novalidate>
+          <div class="form-group">
+            <label for="travelerName">Traveler Name</label>
+            <input type="text" id="travelerName" name="traveler_name" required placeholder="e.g., Priya Patel" />
+          </div>
+
+          <div class="form-group">
+            <label for="travelerEmail">Email Address</label>
+            <input type="email" id="travelerEmail" name="email" required placeholder="e.g., priya@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="destination">Destination</label>
+            <input type="text" id="destination" name="destination" required placeholder="e.g., Jaipur" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="travelDate">Travel Date</label>
+              <input type="date" id="travelDate" name="travel_date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="guests">Guests</label>
+              <input type="number" id="guests" name="guests" min="1" value="1" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="totalAmount">Total Amount</label>
+              <input type="number" id="totalAmount" name="total_amount" min="0" step="0.01" value="0.00" required />
+            </div>
+
+            <div class="form-group">
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option value="Confirmed">Confirmed</option>
+                <option value="Pending">Pending</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn btn-primary">Add Booking</button>
+        </form>
+      </section>
+
+      <section class="card table-panel">
+        <div class="table-header">
+          <h2>All Bookings</h2>
+          <div class="filters">
+            <input type="search" id="searchInput" placeholder="Search code, traveler, destination..." aria-label="Search bookings" />
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Pending">Pending</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Traveler</th>
+                <th>Destination</th>
+                <th>Travel Date</th>
+                <th>Guests</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody">
+              <tr>
+                <td colspan="8" class="empty-cell">Loading bookings...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
